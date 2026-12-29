@@ -1,0 +1,16 @@
+# People, scans, features and weights never belong in the repository
+data/
+tables/
+features/
+weights/
+trial/
+*.npz
+*.nii
+*.nii.gz
+
+scores/
+__pycache__/
+*.egg-info/
+build/
+dist/
+.pytest_cache/

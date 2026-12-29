@@ -1,0 +1,3634 @@
+{
+  "@context": {
+    "@language": "en",
+    "@vocab": "https://schema.org/",
+    "sc": "https://schema.org/",
+    "cr": "http://mlcommons.org/croissant/",
+    "rai": "http://mlcommons.org/croissant/RAI/",
+    "dct": "http://purl.org/dc/terms/",
+    "prov": "http://www.w3.org/ns/prov#",
+    "conformsTo": "dct:conformsTo",
+    "data": {
+      "@id": "cr:data",
+      "@type": "@json"
+    },
+    "dataType": {
+      "@id": "cr:dataType",
+      "@type": "@vocab"
+    },
+    "examples": {
+      "@id": "cr:examples",
+      "@type": "@json"
+    },
+    "citeAs": "cr:citeAs",
+    "column": "cr:column",
+    "extract": "cr:extract",
+    "field": "cr:field",
+    "fileProperty": "cr:fileProperty",
+    "fileObject": "cr:fileObject",
+    "fileSet": "cr:fileSet",
+    "format": "cr:format",
+    "includes": "cr:includes",
+    "isLiveDataset": "cr:isLiveDataset",
+    "jsonPath": "cr:jsonPath",
+    "key": "cr:key",
+    "md5": "cr:md5",
+    "parentField": "cr:parentField",
+    "path": "cr:path",
+    "recordSet": "cr:recordSet",
+    "references": "cr:references",
+    "regex": "cr:regex",
+    "repeated": "cr:repeated",
+    "replace": "cr:replace",
+    "separator": "cr:separator",
+    "source": "cr:source",
+    "subField": "cr:subField",
+    "transform": "cr:transform"
+  },
+  "@type": "sc:Dataset",
+  "conformsTo": [
+    "http://mlcommons.org/croissant/1.0",
+    "http://mlcommons.org/croissant/RAI/1.0"
+  ],
+  "name": "frozen-mri-bench",
+  "description": "A benchmark of 20 frozen 3D encoders of T1-weighted brain MRI. An encoder is scored by how well a linear probe on its features predicts age at acquisition sites that the probe has not seen. This file describes its two kinds of data. The registry describes each encoder: network, pretraining data, overlap with the test cohorts, input, readout, weight file and terms. The score files hold the error of every encoder at every held-out site of three public cohorts, for two input routes. The code that builds the splits, extracts features and scores them comes with it. Scans, weights and features are not included.",
+  "license": "https://creativecommons.org/licenses/by/4.0/",
+  "url": "https://github.com/PeterPonyu/frozen-mri-bench",
+  "datePublished": "2026-12-29",
+  "version": "1.0.0",
+  "creator": {
+    "@type": "sc:Person",
+    "name": "Zeyu Fu",
+    "sameAs": "https://orcid.org/0009-0001-8329-0108"
+  },
+  "citeAs": "Zeyu Fu. frozen-mri-bench, version 1.0.0, 2026-12-29. https://doi.org/10.5281/zenodo.25735550",
+  "keywords": [
+    "brain MRI",
+    "foundation models",
+    "frozen features",
+    "held-out sites",
+    "brain age",
+    "benchmark"
+  ],
+  "isLiveDataset": false,
+  "rai:dataCollection": "The registry was compiled from the publications, model pages and dataset lists of the encoders' authors. The scores were computed by the authors of the benchmark from the scans of three public cohorts (HBN, ABIDE-I, ADHD-200), which others collected. Users obtain the scans from their owners. Their terms are: HBN, CC BY 4.0 and, for a subset of the participants, CC BY-NC-SA; ABIDE-I, CC BY-NC-SA 3.0; ADHD-200, non-commercial use after registration.",
+  "rai:dataCollectionType": [
+    "Secondary Data analysis",
+    "Document analysis",
+    "Experiments"
+  ],
+  "rai:dataCollectionRawData": "T1-weighted scans with age, sex, diagnosis and site from public, de-identified cohorts. They are not part of this release.",
+  "rai:dataCollectionMissingData": "Sex is known for 2,422 of the 3,119 HBN scans, and diagnosis for 765 of the 791 ADHD-200 scans. Of ADHD-200, Peking_2, Peking_3 and the test sets of Peking_1 and Pittsburgh were not used. Where the authors of an encoder state no terms, the registry says so.",
+  "rai:dataPreprocessingProtocol": [
+    "One scan per person, matched with age and site.",
+    "Axes in the order right, anterior, superior; at least 140 mm of coverage along every axis; trilinear resampling to 1.0 mm if a voxel dimension differs by more than 0.02 mm; head mask by Otsu's threshold; crops centred 82 mm below the top of the head.",
+    "The intensity step of each encoder.",
+    "Features are standardised on the training sites, and channels that hardly vary are dropped."
+  ],
+  "rai:dataAnnotationProtocol": "No labels were added. Age, sex and diagnosis are those of the cohorts. Overlap with the test cohorts was read from the published lists of pretraining datasets.",
+  "rai:dataUseCases": [
+    "Comparing frozen encoders, input routes and probes at sites that the probe has not seen.",
+    "Not for decisions about a person, and not validated for clinical use."
+  ],
+  "rai:dataLimitations": [
+    "The scans are from people aged 5 to 22. The ranking says little about adults, lesions, segmentation or fine-tuned models.",
+    "The 20 encoders are a selection. Some public ones are missing, among them BrainFM and Brain2Vec.",
+    "HBN has four sites, one of them at 1.5 T.",
+    "The age labels of HBN are those at enrolment, the only public ones. At one site (SI) the scan came 0.94 years later on average.",
+    "Overlap is found by dataset name. The same person may have been scanned in two studies under different identifiers."
+  ],
+  "rai:dataBiases": [
+    "The cohorts were recruited mostly in North America, Europe and China.",
+    "Sites differ in age, sex, diagnosis and scanner at the same time.",
+    "Every site has the same weight in the score, so small sites count as much as large ones.",
+    "The readout of the nnFoundation CNN was chosen by its authors on tasks of another benchmark that includes HBN, so its score there may be favourable."
+  ],
+  "rai:personalSensitiveInformation": [
+    "The release contains no personal data. The tables and features that users make on their own machine describe people (age, sex, diagnosis, brain scans) and must stay private."
+  ],
+  "rai:dataSocialImpact": "A shared comparison saves users from running encoders that do no better than an untrained network. Predicted age, sex or diagnosis from brain scans can be misused to profile people, so only group results should be published.",
+  "rai:dataReleaseMaintenancePlan": "The authors maintain the release. Every version is numbered, and weight files are identified by their SHA-256.",
+  "rai:hasSyntheticData": false,
+  "prov:wasDerivedFrom": [
+    {
+      "@id": "http://fcon_1000.projects.nitrc.org/indi/cmi_healthy_brain_network/",
+      "name": "Healthy Brain Network (HBN)"
+    },
+    {
+      "@id": "https://fcon_1000.projects.nitrc.org/indi/abide/abide_I.html",
+      "name": "ABIDE-I"
+    },
+    {
+      "@id": "https://fcon_1000.projects.nitrc.org/indi/adhd200/",
+      "name": "ADHD-200"
+    }
+  ],
+  "prov:wasGeneratedBy": [
+    {
+      "@type": "prov:Activity",
+      "name": "Registry",
+      "description": "The facts about each encoder were taken from its paper, model page and dataset list. The checksums were computed from the evaluated weight files."
+    },
+    {
+      "@type": "prov:Activity",
+      "name": "Scores",
+      "description": "Every encoder received the same scans by the same input code. Ridge regression on its features predicted age for each site from the other sites, or, in the files named moved, for ABIDE-I from HBN. The score files hold the mean absolute error at each site, some of them also after a correction with ten labelled scans of the site."
+    }
+  ],
+  "distribution": [
+    {
+      "@type": "cr:FileObject",
+      "@id": "registry.csv",
+      "name": "registry.csv",
+      "description": "One row per encoder: network, pretraining data, overlap with the test cohorts, input, readout, weight file and terms.",
+      "encodingFormat": "text/csv",
+      "contentUrl": "frozenmri/registry.csv",
+      "contentSize": "8148 B",
+      "sha256": "cd562d34d172924b9a0fd344c6877002b0050d7e8206d720b42b2ea668a5f0a3"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "abide1.csv",
+      "name": "abide1.csv",
+      "description": "Errors at 18 sites of ABIDE-I for participants up to 22 years, scans at 1.0 mm.",
+      "encodingFormat": "text/csv",
+      "contentUrl": "published/abide1.csv",
+      "contentSize": "3713 B",
+      "sha256": "3143e2e65fd406cfd27ac099c18cd48c47bd1a5f443ac1a4b360b0afe2dec9fa"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "abide1_by_institution.csv",
+      "name": "abide1_by_institution.csv",
+      "description": "The same as abide1.csv, but no probe was fitted on another collection of the institution where it was tested. Leuven, UCLA and Michigan gave two collections each. Also the errors at the 15 sites with at least 25 scans once ten labelled scans of the site have corrected the offset.",
+      "encodingFormat": "text/csv",
+      "contentUrl": "published/abide1_by_institution.csv",
+      "contentSize": "6492 B",
+      "sha256": "b312e97f1dde19ac0c3d2bbc77a5da9738eef544d3852e9c2ceba6dc102156f0"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "abide1_common_readout.csv",
+      "name": "abide1_common_readout.csv",
+      "description": "Errors at 18 sites of ABIDE-I for participants up to 22 years, with the readout of hbn_common_readout.csv.",
+      "encodingFormat": "text/csv",
+      "contentUrl": "published/abide1_common_readout.csv",
+      "contentSize": "3703 B",
+      "sha256": "1a0f6b539392e6d55d8b5bc4a51e214be6087364d3fd72c438da42654e997484"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "abide1_moved.csv",
+      "name": "abide1_moved.csv",
+      "description": "Errors at 18 sites of ABIDE-I for probes that were fitted on HBN and not refitted, scans at 1.0 mm.",
+      "encodingFormat": "text/csv",
+      "contentUrl": "published/abide1_moved.csv",
+      "contentSize": "3700 B",
+      "sha256": "e6deef26382b6abada0be47048cfb4d6c18fe4d374fb05ecfeeeea7149559bd3"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "abide1_moved_stored.csv",
+      "name": "abide1_moved_stored.csv",
+      "description": "The same as abide1_moved.csv with the voxels as stored in both cohorts.",
+      "encodingFormat": "text/csv",
+      "contentUrl": "published/abide1_moved_stored.csv",
+      "contentSize": "3677 B",
+      "sha256": "4f7fd0ac802a651cd6cac606ada4b00597bbcd14da51a4291c7ba738d935fc8c"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "adhd200.csv",
+      "name": "adhd200.csv",
+      "description": "Errors at the eight sites of ADHD-200 for participants up to 22 years, scans at 1.0 mm. Also the errors once ten labelled scans of each site have corrected the offset.",
+      "encodingFormat": "text/csv",
+      "contentUrl": "published/adhd200.csv",
+      "contentSize": "3587 B",
+      "sha256": "71b57667cbab1c56d2a0420cbf25fc6827b9c569013a4d3839a510173433af2b"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "adhd200_common_readout.csv",
+      "name": "adhd200_common_readout.csv",
+      "description": "Errors at the eight sites of ADHD-200 for participants up to 22 years, with the readout of hbn_common_readout.csv.",
+      "encodingFormat": "text/csv",
+      "contentUrl": "published/adhd200_common_readout.csv",
+      "contentSize": "2011 B",
+      "sha256": "11bc1585a76276357d082ac73841d6d262a5586eb7050b5db23d7c0a4c55f38d"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "hbn.csv",
+      "name": "hbn.csv",
+      "description": "Errors at the four sites of HBN, scans at 1.0 mm. The main ranking. Also the errors once ten labelled scans of each site have corrected the offset.",
+      "encodingFormat": "text/csv",
+      "contentUrl": "published/hbn.csv",
+      "contentSize": "2780 B",
+      "sha256": "2dc4c4cb47c04acfdc77f91df269b654f8f1b7fa9122facf594231ab3282fd07"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "hbn_common_readout.csv",
+      "name": "hbn_common_readout.csv",
+      "description": "Errors at the four sites of HBN with one kind of readout for all encoders: three middle depths, each averaged over the head in eight octants. The untrained network keeps its own readout.",
+      "encodingFormat": "text/csv",
+      "contentUrl": "published/hbn_common_readout.csv",
+      "contentSize": "1351 B",
+      "sha256": "d8425a40aa27468551b5690713d6487ecd2d78915a2b28b5eab31a4264521850"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "hbn_more_children.csv",
+      "name": "hbn_more_children.csv",
+      "description": "Errors at the four sites of HBN with 691 more children and the public age at enrolment for every child, scans at 1.0 mm.",
+      "encodingFormat": "text/csv",
+      "contentUrl": "published/hbn_more_children.csv",
+      "contentSize": "1267 B",
+      "sha256": "35ed42eea15d06ce37cdf741ab038b5c8692a99752e969a28a6c3b55b410f342"
+    },
+    {
+      "@type": "cr:FileObject",
+      "@id": "hbn_stored.csv",
+      "name": "hbn_stored.csv",
+      "description": "Errors at the four sites of HBN with the voxels as stored.",
+      "encodingFormat": "text/csv",
+      "contentUrl": "published/hbn_stored.csv",
+      "contentSize": "1264 B",
+      "sha256": "cf2b0b222561f08f260b9b9b7928522a7639149103f1eb8893035b397ce11317"
+    }
+  ],
+  "recordSet": [
+    {
+      "@type": "cr:RecordSet",
+      "@id": "encoders",
+      "name": "encoders",
+      "description": "The 20 encoders.",
+      "key": {
+        "@id": "encoders/name"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "encoders/name",
+          "name": "name",
+          "description": "Name used on the command line",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "registry.csv"
+            },
+            "extract": {
+              "column": "name"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "encoders/label",
+          "name": "label",
+          "description": "Name used in the study",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "registry.csv"
+            },
+            "extract": {
+              "column": "label"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "encoders/encoder",
+          "name": "encoder",
+          "description": "Wrapper, as module and class in frozenmri/encoders",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "registry.csv"
+            },
+            "extract": {
+              "column": "encoder"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "encoders/family",
+          "name": "family",
+          "description": "Encoders of one project, or trained on one dataset",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "registry.csv"
+            },
+            "extract": {
+              "column": "family"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "encoders/architecture",
+          "name": "architecture",
+          "description": "Network",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "registry.csv"
+            },
+            "extract": {
+              "column": "architecture"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "encoders/objective",
+          "name": "objective",
+          "description": "Pretraining objective",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "registry.csv"
+            },
+            "extract": {
+              "column": "objective"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "encoders/input",
+          "name": "input",
+          "description": "How a scan is cropped or resized and normalised",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "registry.csv"
+            },
+            "extract": {
+              "column": "input"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "encoders/readout",
+          "name": "readout",
+          "description": "Which layer is read and how it is pooled",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "registry.csv"
+            },
+            "extract": {
+              "column": "readout"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "encoders/dim",
+          "name": "dim",
+          "description": "Length of the feature vector",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "registry.csv"
+            },
+            "extract": {
+              "column": "dim"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "encoders/pretraining_data",
+          "name": "pretraining_data",
+          "description": "Data used in pretraining, as stated by the authors",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "registry.csv"
+            },
+            "extract": {
+              "column": "pretraining_data"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "encoders/cohorts_seen",
+          "name": "cohorts_seen",
+          "description": "Cohorts of this benchmark that are part of the pretraining data",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "registry.csv"
+            },
+            "extract": {
+              "column": "cohorts_seen"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "encoders/weights_file",
+          "name": "weights_file",
+          "description": "Name of the weight file at its source",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "registry.csv"
+            },
+            "extract": {
+              "column": "weights_file"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "encoders/weights_page",
+          "name": "weights_page",
+          "description": "Page of the weights, at a fixed version where the source has one",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "registry.csv"
+            },
+            "extract": {
+              "column": "weights_page"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "encoders/weights_sha256",
+          "name": "weights_sha256",
+          "description": "SHA-256 of the evaluated weight file",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "registry.csv"
+            },
+            "extract": {
+              "column": "weights_sha256"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "encoders/weights_terms",
+          "name": "weights_terms",
+          "description": "Terms of the weights as stated on their page (December 2026)",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "registry.csv"
+            },
+            "extract": {
+              "column": "weights_terms"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "abide1",
+      "name": "abide1",
+      "description": "Errors at 18 sites of ABIDE-I for participants up to 22 years, scans at 1.0 mm.",
+      "key": {
+        "@id": "abide1/encoder"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "abide1/encoder",
+          "name": "encoder",
+          "description": "Name of the encoder in the registry",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "abide1.csv"
+            },
+            "extract": {
+              "column": "encoder"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1/rank",
+          "name": "rank",
+          "description": "Place by the error, 1 for the lowest",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "abide1.csv"
+            },
+            "extract": {
+              "column": "rank"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1/scans",
+          "name": "scans",
+          "description": "Number of scans in this evaluation",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "abide1.csv"
+            },
+            "extract": {
+              "column": "scans"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1/error",
+          "name": "error",
+          "description": "Mean over the sites of the mean absolute error in years",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1.csv"
+            },
+            "extract": {
+              "column": "error"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1/CALTECH",
+          "name": "CALTECH",
+          "description": "Mean absolute error in years at site CALTECH, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1.csv"
+            },
+            "extract": {
+              "column": "site:CALTECH"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1/KKI",
+          "name": "KKI",
+          "description": "Mean absolute error in years at site KKI, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1.csv"
+            },
+            "extract": {
+              "column": "site:KKI"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1/LEUVEN_1",
+          "name": "LEUVEN_1",
+          "description": "Mean absolute error in years at site LEUVEN_1, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1.csv"
+            },
+            "extract": {
+              "column": "site:LEUVEN_1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1/LEUVEN_2",
+          "name": "LEUVEN_2",
+          "description": "Mean absolute error in years at site LEUVEN_2, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1.csv"
+            },
+            "extract": {
+              "column": "site:LEUVEN_2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1/MAX_MUN",
+          "name": "MAX_MUN",
+          "description": "Mean absolute error in years at site MAX_MUN, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1.csv"
+            },
+            "extract": {
+              "column": "site:MAX_MUN"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1/NYU",
+          "name": "NYU",
+          "description": "Mean absolute error in years at site NYU, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1.csv"
+            },
+            "extract": {
+              "column": "site:NYU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1/OHSU",
+          "name": "OHSU",
+          "description": "Mean absolute error in years at site OHSU, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1.csv"
+            },
+            "extract": {
+              "column": "site:OHSU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1/OLIN",
+          "name": "OLIN",
+          "description": "Mean absolute error in years at site OLIN, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1.csv"
+            },
+            "extract": {
+              "column": "site:OLIN"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1/PITT",
+          "name": "PITT",
+          "description": "Mean absolute error in years at site PITT, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1.csv"
+            },
+            "extract": {
+              "column": "site:PITT"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1/SDSU",
+          "name": "SDSU",
+          "description": "Mean absolute error in years at site SDSU, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1.csv"
+            },
+            "extract": {
+              "column": "site:SDSU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1/STANFORD",
+          "name": "STANFORD",
+          "description": "Mean absolute error in years at site STANFORD, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1.csv"
+            },
+            "extract": {
+              "column": "site:STANFORD"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1/TRINITY",
+          "name": "TRINITY",
+          "description": "Mean absolute error in years at site TRINITY, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1.csv"
+            },
+            "extract": {
+              "column": "site:TRINITY"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1/UCLA_1",
+          "name": "UCLA_1",
+          "description": "Mean absolute error in years at site UCLA_1, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1.csv"
+            },
+            "extract": {
+              "column": "site:UCLA_1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1/UCLA_2",
+          "name": "UCLA_2",
+          "description": "Mean absolute error in years at site UCLA_2, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1.csv"
+            },
+            "extract": {
+              "column": "site:UCLA_2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1/UM_1",
+          "name": "UM_1",
+          "description": "Mean absolute error in years at site UM_1, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1.csv"
+            },
+            "extract": {
+              "column": "site:UM_1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1/UM_2",
+          "name": "UM_2",
+          "description": "Mean absolute error in years at site UM_2, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1.csv"
+            },
+            "extract": {
+              "column": "site:UM_2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1/USM",
+          "name": "USM",
+          "description": "Mean absolute error in years at site USM, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1.csv"
+            },
+            "extract": {
+              "column": "site:USM"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1/YALE",
+          "name": "YALE",
+          "description": "Mean absolute error in years at site YALE, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1.csv"
+            },
+            "extract": {
+              "column": "site:YALE"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "abide1_by_institution",
+      "name": "abide1_by_institution",
+      "description": "The same as abide1.csv, but no probe was fitted on another collection of the institution where it was tested. Leuven, UCLA and Michigan gave two collections each. Also the errors at the 15 sites with at least 25 scans once ten labelled scans of the site have corrected the offset.",
+      "key": {
+        "@id": "abide1_by_institution/encoder"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/encoder",
+          "name": "encoder",
+          "description": "Name of the encoder in the registry",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "encoder"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/rank",
+          "name": "rank",
+          "description": "Place by the error, 1 for the lowest",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "rank"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/scans",
+          "name": "scans",
+          "description": "Number of scans in this evaluation",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "scans"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/error",
+          "name": "error",
+          "description": "Mean over the sites of the mean absolute error in years",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "error"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/after_ten",
+          "name": "after_ten",
+          "description": "Mean over the sites with at least 25 scans of the error that is left once ten scans of the site have corrected the offset, in years",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "after_ten"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/CALTECH",
+          "name": "CALTECH",
+          "description": "Mean absolute error in years at site CALTECH, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "site:CALTECH"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/KKI",
+          "name": "KKI",
+          "description": "Mean absolute error in years at site KKI, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "site:KKI"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/LEUVEN_1",
+          "name": "LEUVEN_1",
+          "description": "Mean absolute error in years at site LEUVEN_1, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "site:LEUVEN_1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/LEUVEN_2",
+          "name": "LEUVEN_2",
+          "description": "Mean absolute error in years at site LEUVEN_2, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "site:LEUVEN_2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/MAX_MUN",
+          "name": "MAX_MUN",
+          "description": "Mean absolute error in years at site MAX_MUN, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "site:MAX_MUN"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/NYU",
+          "name": "NYU",
+          "description": "Mean absolute error in years at site NYU, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "site:NYU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/OHSU",
+          "name": "OHSU",
+          "description": "Mean absolute error in years at site OHSU, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "site:OHSU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/OLIN",
+          "name": "OLIN",
+          "description": "Mean absolute error in years at site OLIN, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "site:OLIN"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/PITT",
+          "name": "PITT",
+          "description": "Mean absolute error in years at site PITT, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "site:PITT"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/SDSU",
+          "name": "SDSU",
+          "description": "Mean absolute error in years at site SDSU, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "site:SDSU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/STANFORD",
+          "name": "STANFORD",
+          "description": "Mean absolute error in years at site STANFORD, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "site:STANFORD"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/TRINITY",
+          "name": "TRINITY",
+          "description": "Mean absolute error in years at site TRINITY, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "site:TRINITY"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/UCLA_1",
+          "name": "UCLA_1",
+          "description": "Mean absolute error in years at site UCLA_1, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "site:UCLA_1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/UCLA_2",
+          "name": "UCLA_2",
+          "description": "Mean absolute error in years at site UCLA_2, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "site:UCLA_2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/UM_1",
+          "name": "UM_1",
+          "description": "Mean absolute error in years at site UM_1, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "site:UM_1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/UM_2",
+          "name": "UM_2",
+          "description": "Mean absolute error in years at site UM_2, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "site:UM_2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/USM",
+          "name": "USM",
+          "description": "Mean absolute error in years at site USM, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "site:USM"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/YALE",
+          "name": "YALE",
+          "description": "Mean absolute error in years at site YALE, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "site:YALE"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/after_ten_KKI",
+          "name": "after_ten_KKI",
+          "description": "The same at site KKI once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "after_ten:KKI"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/after_ten_LEUVEN_2",
+          "name": "after_ten_LEUVEN_2",
+          "description": "The same at site LEUVEN_2 once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "after_ten:LEUVEN_2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/after_ten_NYU",
+          "name": "after_ten_NYU",
+          "description": "The same at site NYU once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "after_ten:NYU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/after_ten_OHSU",
+          "name": "after_ten_OHSU",
+          "description": "The same at site OHSU once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "after_ten:OHSU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/after_ten_OLIN",
+          "name": "after_ten_OLIN",
+          "description": "The same at site OLIN once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "after_ten:OLIN"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/after_ten_PITT",
+          "name": "after_ten_PITT",
+          "description": "The same at site PITT once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "after_ten:PITT"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/after_ten_SDSU",
+          "name": "after_ten_SDSU",
+          "description": "The same at site SDSU once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "after_ten:SDSU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/after_ten_STANFORD",
+          "name": "after_ten_STANFORD",
+          "description": "The same at site STANFORD once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "after_ten:STANFORD"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/after_ten_TRINITY",
+          "name": "after_ten_TRINITY",
+          "description": "The same at site TRINITY once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "after_ten:TRINITY"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/after_ten_UCLA_1",
+          "name": "after_ten_UCLA_1",
+          "description": "The same at site UCLA_1 once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "after_ten:UCLA_1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/after_ten_UCLA_2",
+          "name": "after_ten_UCLA_2",
+          "description": "The same at site UCLA_2 once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "after_ten:UCLA_2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/after_ten_UM_1",
+          "name": "after_ten_UM_1",
+          "description": "The same at site UM_1 once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "after_ten:UM_1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/after_ten_UM_2",
+          "name": "after_ten_UM_2",
+          "description": "The same at site UM_2 once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "after_ten:UM_2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/after_ten_USM",
+          "name": "after_ten_USM",
+          "description": "The same at site USM once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "after_ten:USM"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_by_institution/after_ten_YALE",
+          "name": "after_ten_YALE",
+          "description": "The same at site YALE once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_by_institution.csv"
+            },
+            "extract": {
+              "column": "after_ten:YALE"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "abide1_common_readout",
+      "name": "abide1_common_readout",
+      "description": "Errors at 18 sites of ABIDE-I for participants up to 22 years, with the readout of hbn_common_readout.csv.",
+      "key": {
+        "@id": "abide1_common_readout/encoder"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_common_readout/encoder",
+          "name": "encoder",
+          "description": "Name of the encoder in the registry",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_common_readout.csv"
+            },
+            "extract": {
+              "column": "encoder"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_common_readout/rank",
+          "name": "rank",
+          "description": "Place by the error, 1 for the lowest",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_common_readout.csv"
+            },
+            "extract": {
+              "column": "rank"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_common_readout/scans",
+          "name": "scans",
+          "description": "Number of scans in this evaluation",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_common_readout.csv"
+            },
+            "extract": {
+              "column": "scans"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_common_readout/error",
+          "name": "error",
+          "description": "Mean over the sites of the mean absolute error in years",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_common_readout.csv"
+            },
+            "extract": {
+              "column": "error"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_common_readout/CALTECH",
+          "name": "CALTECH",
+          "description": "Mean absolute error in years at site CALTECH, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:CALTECH"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_common_readout/KKI",
+          "name": "KKI",
+          "description": "Mean absolute error in years at site KKI, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:KKI"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_common_readout/LEUVEN_1",
+          "name": "LEUVEN_1",
+          "description": "Mean absolute error in years at site LEUVEN_1, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:LEUVEN_1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_common_readout/LEUVEN_2",
+          "name": "LEUVEN_2",
+          "description": "Mean absolute error in years at site LEUVEN_2, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:LEUVEN_2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_common_readout/MAX_MUN",
+          "name": "MAX_MUN",
+          "description": "Mean absolute error in years at site MAX_MUN, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:MAX_MUN"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_common_readout/NYU",
+          "name": "NYU",
+          "description": "Mean absolute error in years at site NYU, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:NYU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_common_readout/OHSU",
+          "name": "OHSU",
+          "description": "Mean absolute error in years at site OHSU, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:OHSU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_common_readout/OLIN",
+          "name": "OLIN",
+          "description": "Mean absolute error in years at site OLIN, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:OLIN"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_common_readout/PITT",
+          "name": "PITT",
+          "description": "Mean absolute error in years at site PITT, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:PITT"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_common_readout/SDSU",
+          "name": "SDSU",
+          "description": "Mean absolute error in years at site SDSU, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:SDSU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_common_readout/STANFORD",
+          "name": "STANFORD",
+          "description": "Mean absolute error in years at site STANFORD, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:STANFORD"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_common_readout/TRINITY",
+          "name": "TRINITY",
+          "description": "Mean absolute error in years at site TRINITY, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:TRINITY"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_common_readout/UCLA_1",
+          "name": "UCLA_1",
+          "description": "Mean absolute error in years at site UCLA_1, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:UCLA_1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_common_readout/UCLA_2",
+          "name": "UCLA_2",
+          "description": "Mean absolute error in years at site UCLA_2, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:UCLA_2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_common_readout/UM_1",
+          "name": "UM_1",
+          "description": "Mean absolute error in years at site UM_1, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:UM_1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_common_readout/UM_2",
+          "name": "UM_2",
+          "description": "Mean absolute error in years at site UM_2, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:UM_2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_common_readout/USM",
+          "name": "USM",
+          "description": "Mean absolute error in years at site USM, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:USM"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_common_readout/YALE",
+          "name": "YALE",
+          "description": "Mean absolute error in years at site YALE, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:YALE"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "abide1_moved",
+      "name": "abide1_moved",
+      "description": "Errors at 18 sites of ABIDE-I for probes that were fitted on HBN and not refitted, scans at 1.0 mm.",
+      "key": {
+        "@id": "abide1_moved/encoder"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved/encoder",
+          "name": "encoder",
+          "description": "Name of the encoder in the registry",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved.csv"
+            },
+            "extract": {
+              "column": "encoder"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved/rank",
+          "name": "rank",
+          "description": "Place by the error, 1 for the lowest",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved.csv"
+            },
+            "extract": {
+              "column": "rank"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved/scans",
+          "name": "scans",
+          "description": "Number of scans in this evaluation",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved.csv"
+            },
+            "extract": {
+              "column": "scans"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved/error",
+          "name": "error",
+          "description": "Mean over the sites of the mean absolute error in years",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved.csv"
+            },
+            "extract": {
+              "column": "error"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved/CALTECH",
+          "name": "CALTECH",
+          "description": "Mean absolute error in years at site CALTECH, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved.csv"
+            },
+            "extract": {
+              "column": "site:CALTECH"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved/KKI",
+          "name": "KKI",
+          "description": "Mean absolute error in years at site KKI, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved.csv"
+            },
+            "extract": {
+              "column": "site:KKI"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved/LEUVEN_1",
+          "name": "LEUVEN_1",
+          "description": "Mean absolute error in years at site LEUVEN_1, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved.csv"
+            },
+            "extract": {
+              "column": "site:LEUVEN_1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved/LEUVEN_2",
+          "name": "LEUVEN_2",
+          "description": "Mean absolute error in years at site LEUVEN_2, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved.csv"
+            },
+            "extract": {
+              "column": "site:LEUVEN_2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved/MAX_MUN",
+          "name": "MAX_MUN",
+          "description": "Mean absolute error in years at site MAX_MUN, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved.csv"
+            },
+            "extract": {
+              "column": "site:MAX_MUN"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved/NYU",
+          "name": "NYU",
+          "description": "Mean absolute error in years at site NYU, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved.csv"
+            },
+            "extract": {
+              "column": "site:NYU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved/OHSU",
+          "name": "OHSU",
+          "description": "Mean absolute error in years at site OHSU, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved.csv"
+            },
+            "extract": {
+              "column": "site:OHSU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved/OLIN",
+          "name": "OLIN",
+          "description": "Mean absolute error in years at site OLIN, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved.csv"
+            },
+            "extract": {
+              "column": "site:OLIN"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved/PITT",
+          "name": "PITT",
+          "description": "Mean absolute error in years at site PITT, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved.csv"
+            },
+            "extract": {
+              "column": "site:PITT"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved/SDSU",
+          "name": "SDSU",
+          "description": "Mean absolute error in years at site SDSU, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved.csv"
+            },
+            "extract": {
+              "column": "site:SDSU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved/STANFORD",
+          "name": "STANFORD",
+          "description": "Mean absolute error in years at site STANFORD, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved.csv"
+            },
+            "extract": {
+              "column": "site:STANFORD"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved/TRINITY",
+          "name": "TRINITY",
+          "description": "Mean absolute error in years at site TRINITY, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved.csv"
+            },
+            "extract": {
+              "column": "site:TRINITY"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved/UCLA_1",
+          "name": "UCLA_1",
+          "description": "Mean absolute error in years at site UCLA_1, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved.csv"
+            },
+            "extract": {
+              "column": "site:UCLA_1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved/UCLA_2",
+          "name": "UCLA_2",
+          "description": "Mean absolute error in years at site UCLA_2, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved.csv"
+            },
+            "extract": {
+              "column": "site:UCLA_2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved/UM_1",
+          "name": "UM_1",
+          "description": "Mean absolute error in years at site UM_1, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved.csv"
+            },
+            "extract": {
+              "column": "site:UM_1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved/UM_2",
+          "name": "UM_2",
+          "description": "Mean absolute error in years at site UM_2, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved.csv"
+            },
+            "extract": {
+              "column": "site:UM_2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved/USM",
+          "name": "USM",
+          "description": "Mean absolute error in years at site USM, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved.csv"
+            },
+            "extract": {
+              "column": "site:USM"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved/YALE",
+          "name": "YALE",
+          "description": "Mean absolute error in years at site YALE, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved.csv"
+            },
+            "extract": {
+              "column": "site:YALE"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "abide1_moved_stored",
+      "name": "abide1_moved_stored",
+      "description": "The same as abide1_moved.csv with the voxels as stored in both cohorts.",
+      "key": {
+        "@id": "abide1_moved_stored/encoder"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved_stored/encoder",
+          "name": "encoder",
+          "description": "Name of the encoder in the registry",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved_stored.csv"
+            },
+            "extract": {
+              "column": "encoder"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved_stored/rank",
+          "name": "rank",
+          "description": "Place by the error, 1 for the lowest",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved_stored.csv"
+            },
+            "extract": {
+              "column": "rank"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved_stored/scans",
+          "name": "scans",
+          "description": "Number of scans in this evaluation",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved_stored.csv"
+            },
+            "extract": {
+              "column": "scans"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved_stored/error",
+          "name": "error",
+          "description": "Mean over the sites of the mean absolute error in years",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved_stored.csv"
+            },
+            "extract": {
+              "column": "error"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved_stored/CALTECH",
+          "name": "CALTECH",
+          "description": "Mean absolute error in years at site CALTECH, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved_stored.csv"
+            },
+            "extract": {
+              "column": "site:CALTECH"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved_stored/KKI",
+          "name": "KKI",
+          "description": "Mean absolute error in years at site KKI, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved_stored.csv"
+            },
+            "extract": {
+              "column": "site:KKI"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved_stored/LEUVEN_1",
+          "name": "LEUVEN_1",
+          "description": "Mean absolute error in years at site LEUVEN_1, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved_stored.csv"
+            },
+            "extract": {
+              "column": "site:LEUVEN_1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved_stored/LEUVEN_2",
+          "name": "LEUVEN_2",
+          "description": "Mean absolute error in years at site LEUVEN_2, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved_stored.csv"
+            },
+            "extract": {
+              "column": "site:LEUVEN_2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved_stored/MAX_MUN",
+          "name": "MAX_MUN",
+          "description": "Mean absolute error in years at site MAX_MUN, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved_stored.csv"
+            },
+            "extract": {
+              "column": "site:MAX_MUN"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved_stored/NYU",
+          "name": "NYU",
+          "description": "Mean absolute error in years at site NYU, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved_stored.csv"
+            },
+            "extract": {
+              "column": "site:NYU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved_stored/OHSU",
+          "name": "OHSU",
+          "description": "Mean absolute error in years at site OHSU, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved_stored.csv"
+            },
+            "extract": {
+              "column": "site:OHSU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved_stored/OLIN",
+          "name": "OLIN",
+          "description": "Mean absolute error in years at site OLIN, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved_stored.csv"
+            },
+            "extract": {
+              "column": "site:OLIN"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved_stored/PITT",
+          "name": "PITT",
+          "description": "Mean absolute error in years at site PITT, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved_stored.csv"
+            },
+            "extract": {
+              "column": "site:PITT"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved_stored/SDSU",
+          "name": "SDSU",
+          "description": "Mean absolute error in years at site SDSU, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved_stored.csv"
+            },
+            "extract": {
+              "column": "site:SDSU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved_stored/STANFORD",
+          "name": "STANFORD",
+          "description": "Mean absolute error in years at site STANFORD, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved_stored.csv"
+            },
+            "extract": {
+              "column": "site:STANFORD"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved_stored/TRINITY",
+          "name": "TRINITY",
+          "description": "Mean absolute error in years at site TRINITY, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved_stored.csv"
+            },
+            "extract": {
+              "column": "site:TRINITY"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved_stored/UCLA_1",
+          "name": "UCLA_1",
+          "description": "Mean absolute error in years at site UCLA_1, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved_stored.csv"
+            },
+            "extract": {
+              "column": "site:UCLA_1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved_stored/UCLA_2",
+          "name": "UCLA_2",
+          "description": "Mean absolute error in years at site UCLA_2, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved_stored.csv"
+            },
+            "extract": {
+              "column": "site:UCLA_2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved_stored/UM_1",
+          "name": "UM_1",
+          "description": "Mean absolute error in years at site UM_1, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved_stored.csv"
+            },
+            "extract": {
+              "column": "site:UM_1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved_stored/UM_2",
+          "name": "UM_2",
+          "description": "Mean absolute error in years at site UM_2, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved_stored.csv"
+            },
+            "extract": {
+              "column": "site:UM_2"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved_stored/USM",
+          "name": "USM",
+          "description": "Mean absolute error in years at site USM, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved_stored.csv"
+            },
+            "extract": {
+              "column": "site:USM"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "abide1_moved_stored/YALE",
+          "name": "YALE",
+          "description": "Mean absolute error in years at site YALE, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "abide1_moved_stored.csv"
+            },
+            "extract": {
+              "column": "site:YALE"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "adhd200",
+      "name": "adhd200",
+      "description": "Errors at the eight sites of ADHD-200 for participants up to 22 years, scans at 1.0 mm. Also the errors once ten labelled scans of each site have corrected the offset.",
+      "key": {
+        "@id": "adhd200/encoder"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200/encoder",
+          "name": "encoder",
+          "description": "Name of the encoder in the registry",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200.csv"
+            },
+            "extract": {
+              "column": "encoder"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200/rank",
+          "name": "rank",
+          "description": "Place by the error, 1 for the lowest",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200.csv"
+            },
+            "extract": {
+              "column": "rank"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200/scans",
+          "name": "scans",
+          "description": "Number of scans in this evaluation",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200.csv"
+            },
+            "extract": {
+              "column": "scans"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200/error",
+          "name": "error",
+          "description": "Mean over the sites of the mean absolute error in years",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200.csv"
+            },
+            "extract": {
+              "column": "error"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200/after_ten",
+          "name": "after_ten",
+          "description": "Mean over the sites with at least 25 scans of the error that is left once ten scans of the site have corrected the offset, in years",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200.csv"
+            },
+            "extract": {
+              "column": "after_ten"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200/Brown",
+          "name": "Brown",
+          "description": "Mean absolute error in years at site Brown, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200.csv"
+            },
+            "extract": {
+              "column": "site:Brown"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200/KKI",
+          "name": "KKI",
+          "description": "Mean absolute error in years at site KKI, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200.csv"
+            },
+            "extract": {
+              "column": "site:KKI"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200/NYU",
+          "name": "NYU",
+          "description": "Mean absolute error in years at site NYU, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200.csv"
+            },
+            "extract": {
+              "column": "site:NYU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200/NeuroIMAGE",
+          "name": "NeuroIMAGE",
+          "description": "Mean absolute error in years at site NeuroIMAGE, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200.csv"
+            },
+            "extract": {
+              "column": "site:NeuroIMAGE"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200/OHSU",
+          "name": "OHSU",
+          "description": "Mean absolute error in years at site OHSU, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200.csv"
+            },
+            "extract": {
+              "column": "site:OHSU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200/Peking_1",
+          "name": "Peking_1",
+          "description": "Mean absolute error in years at site Peking_1, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200.csv"
+            },
+            "extract": {
+              "column": "site:Peking_1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200/Pittsburgh",
+          "name": "Pittsburgh",
+          "description": "Mean absolute error in years at site Pittsburgh, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200.csv"
+            },
+            "extract": {
+              "column": "site:Pittsburgh"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200/WashU",
+          "name": "WashU",
+          "description": "Mean absolute error in years at site WashU, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200.csv"
+            },
+            "extract": {
+              "column": "site:WashU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200/after_ten_Brown",
+          "name": "after_ten_Brown",
+          "description": "The same at site Brown once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200.csv"
+            },
+            "extract": {
+              "column": "after_ten:Brown"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200/after_ten_KKI",
+          "name": "after_ten_KKI",
+          "description": "The same at site KKI once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200.csv"
+            },
+            "extract": {
+              "column": "after_ten:KKI"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200/after_ten_NYU",
+          "name": "after_ten_NYU",
+          "description": "The same at site NYU once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200.csv"
+            },
+            "extract": {
+              "column": "after_ten:NYU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200/after_ten_NeuroIMAGE",
+          "name": "after_ten_NeuroIMAGE",
+          "description": "The same at site NeuroIMAGE once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200.csv"
+            },
+            "extract": {
+              "column": "after_ten:NeuroIMAGE"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200/after_ten_OHSU",
+          "name": "after_ten_OHSU",
+          "description": "The same at site OHSU once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200.csv"
+            },
+            "extract": {
+              "column": "after_ten:OHSU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200/after_ten_Peking_1",
+          "name": "after_ten_Peking_1",
+          "description": "The same at site Peking_1 once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200.csv"
+            },
+            "extract": {
+              "column": "after_ten:Peking_1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200/after_ten_Pittsburgh",
+          "name": "after_ten_Pittsburgh",
+          "description": "The same at site Pittsburgh once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200.csv"
+            },
+            "extract": {
+              "column": "after_ten:Pittsburgh"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200/after_ten_WashU",
+          "name": "after_ten_WashU",
+          "description": "The same at site WashU once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200.csv"
+            },
+            "extract": {
+              "column": "after_ten:WashU"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "adhd200_common_readout",
+      "name": "adhd200_common_readout",
+      "description": "Errors at the eight sites of ADHD-200 for participants up to 22 years, with the readout of hbn_common_readout.csv.",
+      "key": {
+        "@id": "adhd200_common_readout/encoder"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200_common_readout/encoder",
+          "name": "encoder",
+          "description": "Name of the encoder in the registry",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200_common_readout.csv"
+            },
+            "extract": {
+              "column": "encoder"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200_common_readout/rank",
+          "name": "rank",
+          "description": "Place by the error, 1 for the lowest",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200_common_readout.csv"
+            },
+            "extract": {
+              "column": "rank"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200_common_readout/scans",
+          "name": "scans",
+          "description": "Number of scans in this evaluation",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200_common_readout.csv"
+            },
+            "extract": {
+              "column": "scans"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200_common_readout/error",
+          "name": "error",
+          "description": "Mean over the sites of the mean absolute error in years",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200_common_readout.csv"
+            },
+            "extract": {
+              "column": "error"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200_common_readout/Brown",
+          "name": "Brown",
+          "description": "Mean absolute error in years at site Brown, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:Brown"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200_common_readout/KKI",
+          "name": "KKI",
+          "description": "Mean absolute error in years at site KKI, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:KKI"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200_common_readout/NYU",
+          "name": "NYU",
+          "description": "Mean absolute error in years at site NYU, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:NYU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200_common_readout/NeuroIMAGE",
+          "name": "NeuroIMAGE",
+          "description": "Mean absolute error in years at site NeuroIMAGE, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:NeuroIMAGE"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200_common_readout/OHSU",
+          "name": "OHSU",
+          "description": "Mean absolute error in years at site OHSU, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:OHSU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200_common_readout/Peking_1",
+          "name": "Peking_1",
+          "description": "Mean absolute error in years at site Peking_1, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:Peking_1"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200_common_readout/Pittsburgh",
+          "name": "Pittsburgh",
+          "description": "Mean absolute error in years at site Pittsburgh, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:Pittsburgh"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "adhd200_common_readout/WashU",
+          "name": "WashU",
+          "description": "Mean absolute error in years at site WashU, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "adhd200_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:WashU"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "hbn",
+      "name": "hbn",
+      "description": "Errors at the four sites of HBN, scans at 1.0 mm. The main ranking. Also the errors once ten labelled scans of each site have corrected the offset.",
+      "key": {
+        "@id": "hbn/encoder"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "hbn/encoder",
+          "name": "encoder",
+          "description": "Name of the encoder in the registry",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "hbn.csv"
+            },
+            "extract": {
+              "column": "encoder"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn/rank",
+          "name": "rank",
+          "description": "Place by the error, 1 for the lowest",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "hbn.csv"
+            },
+            "extract": {
+              "column": "rank"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn/scans",
+          "name": "scans",
+          "description": "Number of scans in this evaluation",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "hbn.csv"
+            },
+            "extract": {
+              "column": "scans"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn/error",
+          "name": "error",
+          "description": "Mean over the sites of the mean absolute error in years",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn.csv"
+            },
+            "extract": {
+              "column": "error"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn/after_ten",
+          "name": "after_ten",
+          "description": "Mean over the sites with at least 25 scans of the error that is left once ten scans of the site have corrected the offset, in years",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn.csv"
+            },
+            "extract": {
+              "column": "after_ten"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn/CBIC",
+          "name": "CBIC",
+          "description": "Mean absolute error in years at site CBIC, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn.csv"
+            },
+            "extract": {
+              "column": "site:CBIC"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn/CUNY",
+          "name": "CUNY",
+          "description": "Mean absolute error in years at site CUNY, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn.csv"
+            },
+            "extract": {
+              "column": "site:CUNY"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn/RU",
+          "name": "RU",
+          "description": "Mean absolute error in years at site RU, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn.csv"
+            },
+            "extract": {
+              "column": "site:RU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn/SI",
+          "name": "SI",
+          "description": "Mean absolute error in years at site SI, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn.csv"
+            },
+            "extract": {
+              "column": "site:SI"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn/after_ten_CBIC",
+          "name": "after_ten_CBIC",
+          "description": "The same at site CBIC once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn.csv"
+            },
+            "extract": {
+              "column": "after_ten:CBIC"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn/after_ten_CUNY",
+          "name": "after_ten_CUNY",
+          "description": "The same at site CUNY once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn.csv"
+            },
+            "extract": {
+              "column": "after_ten:CUNY"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn/after_ten_RU",
+          "name": "after_ten_RU",
+          "description": "The same at site RU once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn.csv"
+            },
+            "extract": {
+              "column": "after_ten:RU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn/after_ten_SI",
+          "name": "after_ten_SI",
+          "description": "The same at site SI once ten of its scans have corrected the offset",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn.csv"
+            },
+            "extract": {
+              "column": "after_ten:SI"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn/group_female",
+          "name": "group_female",
+          "description": "Error for one group of people (sex, or age in years): female. Mean over the sites of the mean absolute error of its scans, in years",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn.csv"
+            },
+            "extract": {
+              "column": "group:female"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn/group_male",
+          "name": "group_male",
+          "description": "Error for one group of people (sex, or age in years): male. Mean over the sites of the mean absolute error of its scans, in years",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn.csv"
+            },
+            "extract": {
+              "column": "group:male"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn/group_under_10",
+          "name": "group_under_10",
+          "description": "Error for one group of people (sex, or age in years): under 10. Mean over the sites of the mean absolute error of its scans, in years",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn.csv"
+            },
+            "extract": {
+              "column": "group:under 10"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn/group_10_to_14",
+          "name": "group_10_to_14",
+          "description": "Error for one group of people (sex, or age in years): 10 to 14. Mean over the sites of the mean absolute error of its scans, in years",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn.csv"
+            },
+            "extract": {
+              "column": "group:10 to 14"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn/group_14_and_over",
+          "name": "group_14_and_over",
+          "description": "Error for one group of people (sex, or age in years): 14 and over. Mean over the sites of the mean absolute error of its scans, in years",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn.csv"
+            },
+            "extract": {
+              "column": "group:14 and over"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "hbn_common_readout",
+      "name": "hbn_common_readout",
+      "description": "Errors at the four sites of HBN with one kind of readout for all encoders: three middle depths, each averaged over the head in eight octants. The untrained network keeps its own readout.",
+      "key": {
+        "@id": "hbn_common_readout/encoder"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "hbn_common_readout/encoder",
+          "name": "encoder",
+          "description": "Name of the encoder in the registry",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "hbn_common_readout.csv"
+            },
+            "extract": {
+              "column": "encoder"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn_common_readout/rank",
+          "name": "rank",
+          "description": "Place by the error, 1 for the lowest",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "hbn_common_readout.csv"
+            },
+            "extract": {
+              "column": "rank"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn_common_readout/scans",
+          "name": "scans",
+          "description": "Number of scans in this evaluation",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "hbn_common_readout.csv"
+            },
+            "extract": {
+              "column": "scans"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn_common_readout/error",
+          "name": "error",
+          "description": "Mean over the sites of the mean absolute error in years",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn_common_readout.csv"
+            },
+            "extract": {
+              "column": "error"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn_common_readout/CBIC",
+          "name": "CBIC",
+          "description": "Mean absolute error in years at site CBIC, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:CBIC"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn_common_readout/CUNY",
+          "name": "CUNY",
+          "description": "Mean absolute error in years at site CUNY, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:CUNY"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn_common_readout/RU",
+          "name": "RU",
+          "description": "Mean absolute error in years at site RU, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:RU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn_common_readout/SI",
+          "name": "SI",
+          "description": "Mean absolute error in years at site SI, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn_common_readout.csv"
+            },
+            "extract": {
+              "column": "site:SI"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "hbn_more_children",
+      "name": "hbn_more_children",
+      "description": "Errors at the four sites of HBN with 691 more children and the public age at enrolment for every child, scans at 1.0 mm.",
+      "key": {
+        "@id": "hbn_more_children/encoder"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "hbn_more_children/encoder",
+          "name": "encoder",
+          "description": "Name of the encoder in the registry",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "hbn_more_children.csv"
+            },
+            "extract": {
+              "column": "encoder"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn_more_children/rank",
+          "name": "rank",
+          "description": "Place by the error, 1 for the lowest",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "hbn_more_children.csv"
+            },
+            "extract": {
+              "column": "rank"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn_more_children/scans",
+          "name": "scans",
+          "description": "Number of scans in this evaluation",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "hbn_more_children.csv"
+            },
+            "extract": {
+              "column": "scans"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn_more_children/error",
+          "name": "error",
+          "description": "Mean over the sites of the mean absolute error in years",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn_more_children.csv"
+            },
+            "extract": {
+              "column": "error"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn_more_children/CBIC",
+          "name": "CBIC",
+          "description": "Mean absolute error in years at site CBIC, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn_more_children.csv"
+            },
+            "extract": {
+              "column": "site:CBIC"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn_more_children/CUNY",
+          "name": "CUNY",
+          "description": "Mean absolute error in years at site CUNY, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn_more_children.csv"
+            },
+            "extract": {
+              "column": "site:CUNY"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn_more_children/RU",
+          "name": "RU",
+          "description": "Mean absolute error in years at site RU, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn_more_children.csv"
+            },
+            "extract": {
+              "column": "site:RU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn_more_children/SI",
+          "name": "SI",
+          "description": "Mean absolute error in years at site SI, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn_more_children.csv"
+            },
+            "extract": {
+              "column": "site:SI"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "@type": "cr:RecordSet",
+      "@id": "hbn_stored",
+      "name": "hbn_stored",
+      "description": "Errors at the four sites of HBN with the voxels as stored.",
+      "key": {
+        "@id": "hbn_stored/encoder"
+      },
+      "field": [
+        {
+          "@type": "cr:Field",
+          "@id": "hbn_stored/encoder",
+          "name": "encoder",
+          "description": "Name of the encoder in the registry",
+          "dataType": "sc:Text",
+          "source": {
+            "fileObject": {
+              "@id": "hbn_stored.csv"
+            },
+            "extract": {
+              "column": "encoder"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn_stored/rank",
+          "name": "rank",
+          "description": "Place by the error, 1 for the lowest",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "hbn_stored.csv"
+            },
+            "extract": {
+              "column": "rank"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn_stored/scans",
+          "name": "scans",
+          "description": "Number of scans in this evaluation",
+          "dataType": "sc:Integer",
+          "source": {
+            "fileObject": {
+              "@id": "hbn_stored.csv"
+            },
+            "extract": {
+              "column": "scans"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn_stored/error",
+          "name": "error",
+          "description": "Mean over the sites of the mean absolute error in years",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn_stored.csv"
+            },
+            "extract": {
+              "column": "error"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn_stored/CBIC",
+          "name": "CBIC",
+          "description": "Mean absolute error in years at site CBIC, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn_stored.csv"
+            },
+            "extract": {
+              "column": "site:CBIC"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn_stored/CUNY",
+          "name": "CUNY",
+          "description": "Mean absolute error in years at site CUNY, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn_stored.csv"
+            },
+            "extract": {
+              "column": "site:CUNY"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn_stored/RU",
+          "name": "RU",
+          "description": "Mean absolute error in years at site RU, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn_stored.csv"
+            },
+            "extract": {
+              "column": "site:RU"
+            }
+          }
+        },
+        {
+          "@type": "cr:Field",
+          "@id": "hbn_stored/SI",
+          "name": "SI",
+          "description": "Mean absolute error in years at site SI, which the probe has not seen",
+          "dataType": "sc:Float",
+          "source": {
+            "fileObject": {
+              "@id": "hbn_stored.csv"
+            },
+            "extract": {
+              "column": "site:SI"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
