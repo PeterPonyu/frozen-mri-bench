@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "frozen-mri-bench"
-version = "1.0.0"
+version = "1.1.0"
 description = "Benchmark of frozen 3D brain-MRI encoders at held-out sites"
 readme = "README.md"
 license = "MIT"

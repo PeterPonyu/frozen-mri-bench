@@ -73,8 +73,14 @@ def own(source: Path) -> pd.DataFrame:
 
 
 def hbn(root: Path) -> pd.DataFrame:
-    """Healthy Brain Network: `Site-<name>/sub-*/anat/*_T1w.nii.gz` with one participant table per site."""
-    root = root / "MRI" if (root / "MRI").is_dir() else root
+    """Healthy Brain Network: `Site-<name>/sub-*/anat/*_T1w.nii.gz` with one participant table per site.
+
+    The tables of the releases, `HBN_R*_Pheno.csv`, give the sex of children for whom the table of the site does not.
+    """
+    root, released = root / "MRI" if (root / "MRI").is_dir() else root, {}
+    for file in sorted({*root.glob("HBN_R*_Pheno.csv"), *root.parent.glob("HBN_R*_Pheno.csv")}):
+        people = pd.read_csv(file, encoding="utf-8-sig")
+        released |= {f"sub-{who}": female for who, female in zip(people["EID"].astype(str).str.strip(), people["Sex"]) if female in (0, 1)}
     rows = {}
     for site in HBN_SITES:
         folder = root / f"Site-{site}"
@@ -90,6 +96,7 @@ def hbn(root: Path) -> pd.DataFrame:
             who = "sub-" + who.strip().removeprefix("sub-")
             scan = _hbn_scan(folder / who / "anat")
             if who not in rows and scan and np.isfinite(age):
+                female = female if female in (0, 1) else released.get(who)
                 rows[who] = dict(scan_id=who, site=site, path=str(scan), age=age, male={0: 1, 1: 0}.get(female))
     return pd.DataFrame(rows.values())
 

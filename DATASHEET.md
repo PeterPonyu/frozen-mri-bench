@@ -16,7 +16,7 @@ The list of encoders is not complete. Encoders that read tissue maps instead of 
 | ABIDE-I | 1,101 | 1,097 | 20 | 2 |
 | ADHD-200 | 792 | 791 | 8 | 4 |
 
-One scan per person. "Usable" scans cover at least 140 mm along every axis and show a head. The counts belong to the files that were available to the authors; HBN in particular still grows, so compare your counts with these. Labels are age (known for every scan), sex (known for 2,422 of the 3,119 HBN scans), and diagnosis (autism in ABIDE-I, known for every scan; ADHD in ADHD-200, known for 765 of 791).
+One scan per person. "Usable" scans cover at least 140 mm along every axis and show a head. The counts belong to the files that were available to the authors; HBN in particular still grows, so compare your counts with these. Labels are age (known for every scan), sex (known for all 3,119 HBN scans, for 3,107 of them from the public files), and diagnosis (autism in ABIDE-I, known for every scan; ADHD in ADHD-200, known for 765 of 791).
 
 To compare with `published/adhd200.csv`, leave out Peking_2, Peking_3 and the test sets of Peking_1 and Pittsburgh, which were not used.
 
@@ -43,7 +43,7 @@ The facts about encoders in the registry come from the publications, model pages
 ## Preprocessing and labels
 
 - **Choice of scan.** HBN: the first available of the T1w types `VNavNorm`, `MPRAGE`, `VNav`, other. ABIDE-I and ADHD-200: the first T1w file of each person.
-- **Folders.** HBN: `Site-<name>/sub-*/anat/` with one participant table per site. ABIDE-I and ADHD-200: `RawDataBIDS/<site>/sub-*/` with the phenotype tables of the release (`Phenotypic_V1_0b.csv`; `RawData/<site>/*.csv` or `pheno/*.csv`).
+- **Folders.** HBN: `Site-<name>/sub-*/anat/` with one participant table per site; the tables of the releases (`HBN_R*_Pheno.csv`), put beside them, fill in the sex where it is missing. ABIDE-I and ADHD-200: `RawDataBIDS/<site>/sub-*/` with the phenotype tables of the release (`Phenotypic_V1_0b.csv`; `RawData/<site>/*.csv` or `pheno/*.csv`).
 - **Labels.** The sources code sex and diagnosis in different ways. The builder writes `male` (1 or 0) and `case` (1 patient, 0 control) for every cohort and leaves unknown values empty. Ages outside 3 to 90 (ABIDE-I) or 3 to 40 (ADHD-200) are treated as errors.
 - **Checks.** Coverage and head mask as in the README. Scans that fail are listed in the table with the reason and are not used.
 - **Duplicates.** Scans with identical voxels are numbered as a group in the column `duplicate`. The ranking keeps them; `frozenmri score --drop-duplicates` leaves out every member.

@@ -142,4 +142,4 @@ abide1_moved as scored        19     18 0.41 0.19  0.63
 
 The code is under the [MIT licence](LICENSE). `registry.csv`, `published/`, the [datasheet](DATASHEET.md), the [model cards](MODEL_CARDS.md) and `croissant.json` are under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Weights and cohorts keep the terms of their owners. [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) names the projects whose code is used here.
 
-Please cite the software, https://doi.org/10.5281/zenodo.25735550, and the encoders and cohorts that you use. The source data are at https://doi.org/10.6084/m9.figshare.35508178.
+Please cite the software, https://doi.org/10.5281/zenodo.25735549, and the encoders and cohorts that you use. The source data are at https://doi.org/10.6084/m9.figshare.35508178.

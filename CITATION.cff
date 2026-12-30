@@ -9,11 +9,11 @@ authors:
   - family-names: Fu
     given-names: Zeyu
     orcid: https://orcid.org/0009-0001-8329-0108
-version: 1.0.0
-date-released: "2026-12-29"
+version: 1.1.0
+date-released: "2026-12-30"
 license: MIT
 repository-code: "https://github.com/PeterPonyu/frozen-mri-bench"
-doi: "10.5281/zenodo.25735550"
+doi: "10.5281/zenodo.25735549"
 keywords:
   - brain MRI
   - foundation models

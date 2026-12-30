@@ -38,6 +38,9 @@ def test_hbn(scans, tmp_path):
     assert table["status"].tolist() == ["ok", "ok", "ok", "ok", "coverage"]
     assert table["duplicate"].tolist() == [0, 1, 0, 1, 0]
     assert table["male"].fillna(-1).tolist() == [1, 0, 0, -1, 1]
+    (tmp_path / "MRI" / "HBN_R9_Pheno.csv").write_text("EID,Sex,Age\nC1,1,7.0\nA1,1,9.5\n", encoding="utf-8-sig")
+    table = splits.build("hbn", tmp_path, workers=2).set_index("scan_id")
+    assert table["male"].tolist() == [1, 0, 0, 0, 1]  # the release fills in C1; the table of the site decides for A1
 
 
 def test_abide1(scans, tmp_path):

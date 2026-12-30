@@ -54,14 +54,14 @@
   "description": "A benchmark of 20 frozen 3D encoders of T1-weighted brain MRI. An encoder is scored by how well a linear probe on its features predicts age at acquisition sites that the probe has not seen. This file describes its two kinds of data. The registry describes each encoder: network, pretraining data, overlap with the test cohorts, input, readout, weight file and terms. The score files hold the error of every encoder at every held-out site of three public cohorts, for two input routes. The code that builds the splits, extracts features and scores them comes with it. Scans, weights and features are not included.",
   "license": "https://creativecommons.org/licenses/by/4.0/",
   "url": "https://github.com/PeterPonyu/frozen-mri-bench",
-  "datePublished": "2026-12-29",
-  "version": "1.0.0",
+  "datePublished": "2026-12-30",
+  "version": "1.1.0",
   "creator": {
     "@type": "sc:Person",
     "name": "Zeyu Fu",
     "sameAs": "https://orcid.org/0009-0001-8329-0108"
   },
-  "citeAs": "Zeyu Fu. frozen-mri-bench, version 1.0.0, 2026-12-29. https://doi.org/10.5281/zenodo.25735550",
+  "citeAs": "Zeyu Fu. frozen-mri-bench, version 1.1.0, 2026-12-30. https://doi.org/10.5281/zenodo.25735549",
   "keywords": [
     "brain MRI",
     "foundation models",
@@ -78,7 +78,7 @@
     "Experiments"
   ],
   "rai:dataCollectionRawData": "T1-weighted scans with age, sex, diagnosis and site from public, de-identified cohorts. They are not part of this release.",
-  "rai:dataCollectionMissingData": "Sex is known for 2,422 of the 3,119 HBN scans, and diagnosis for 765 of the 791 ADHD-200 scans. Of ADHD-200, Peking_2, Peking_3 and the test sets of Peking_1 and Pittsburgh were not used. Where the authors of an encoder state no terms, the registry says so.",
+  "rai:dataCollectionMissingData": "Sex is known for all 3,119 HBN scans, and diagnosis for 765 of the 791 ADHD-200 scans. Of ADHD-200, Peking_2, Peking_3 and the test sets of Peking_1 and Pittsburgh were not used. Where the authors of an encoder state no terms, the registry says so.",
   "rai:dataPreprocessingProtocol": [
     "One scan per person, matched with age and site.",
     "Axes in the order right, anterior, superior; at least 140 mm of coverage along every axis; trilinear resampling to 1.0 mm if a voxel dimension differs by more than 0.02 mm; head mask by Otsu's threshold; crops centred 82 mm below the top of the head.",
@@ -223,8 +223,8 @@
       "description": "Errors at the four sites of HBN, scans at 1.0 mm. The main ranking. Also the errors once ten labelled scans of each site have corrected the offset.",
       "encodingFormat": "text/csv",
       "contentUrl": "published/hbn.csv",
-      "contentSize": "2780 B",
-      "sha256": "2dc4c4cb47c04acfdc77f91df269b654f8f1b7fa9122facf594231ab3282fd07"
+      "contentSize": "2785 B",
+      "sha256": "74ad4a0e5990822878746e486d71282bc56a0c59fd25930e9cbe0b61f5b44a81"
     },
     {
       "@type": "cr:FileObject",
